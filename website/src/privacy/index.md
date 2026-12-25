@@ -33,8 +33,9 @@ when you actively search for or view an item:
   book search
 - **SteamGridDB** - community-made game covers, used when a game has no cover and when you
   pick one with "Change cover"
-- **Steam** - if you optionally configure your SteamID and Steam Web API key, to read your
-  public library, playtime and achievement data
+- **Steam** - public store pages, for details of games IGDB doesn't have; and, if you optionally
+  configure your SteamID and Steam Web API key, to read your public library, playtime and
+  achievement data
 - **RetroAchievements** - if you optionally configure your RetroAchievements username and API
   key, to read your achievement progress for retro games
 
