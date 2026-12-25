@@ -23,7 +23,6 @@ when you actively search for or view an item:
 
 - **TMDB** - movie and series metadata
 - **IGDB** (via Twitch) - game metadata
-- **HowLongToBeat** - game completion time estimates
 - **IsThereAnyDeal** - game price/deal information
 - **AniList** - manga/webtoon metadata and, if you optionally configure your AniList username,
   reading-progress sync from your public AniList list
@@ -36,6 +35,7 @@ when you actively search for or view an item:
 - **Steam** - public store pages, for details of games IGDB doesn't have; and, if you optionally
   configure your SteamID and Steam Web API key, to read your public library, playtime and
   achievement data
+- **Wikipedia** - synopses of games neither IGDB nor Steam has
 - **RetroAchievements** - if you optionally configure your RetroAchievements username and API
   key, to read your achievement progress for retro games
 
