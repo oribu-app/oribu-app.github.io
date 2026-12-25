@@ -66,7 +66,7 @@ onMounted(() => {
               <span class="version">{{ downloadInformation.stable.tagName }}</span>
             </a>
             <span class="release-action-note">
-              <span>Requires <strong>Android 8.0</strong> or higher.</span>
+              <span>Requires <strong>Android 14</strong> or higher.</span>
             </span>
           </div>
         </article>
@@ -101,7 +101,7 @@ onMounted(() => {
               <span class="version">{{ downloadInformation.nightly.tagName }}</span>
             </a>
             <span class="release-action-note">
-              <span>May contain unfinished features or stability issues.</span>
+              <span>Requires <strong>Android 14</strong> or higher. May contain unfinished features or stability issues.</span>
             </span>
           </div>
         </article>
