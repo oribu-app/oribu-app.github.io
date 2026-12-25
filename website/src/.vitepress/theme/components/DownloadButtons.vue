@@ -9,7 +9,7 @@ const downloadInformation = computed(() => ({
     asset: (release.nightly.assets ?? [])
       .find(a => /^oribu-r\d{1,}\.apk/.test(a.name)),
   },
-  stable: {
+  stable: release.stable && {
     tagName: release.stable.tag_name ?? 'v0.0.0',
     asset: (release.stable.assets ?? [])
       .find(a => /^oribu-v\d+\.\d+\.\d+\.apk/.test(a.name)),
@@ -34,8 +34,8 @@ onMounted(() => {
       </p>
     </div>
     <section class="release-selector" aria-label="Choose your release">
-      <div class="release-cards">
-        <article class="release-card stable">
+      <div class="release-cards" :class="{ single: !downloadInformation.stable }">
+        <article v-if="downloadInformation.stable" class="release-card stable">
           <div class="release-card-header">
             <div>
               <h3>Stable</h3>
@@ -119,6 +119,10 @@ onMounted(() => {
   display: grid
   grid-template-columns: repeat(2, minmax(0, 1fr))
   gap: 1.5rem
+
+  &.single {
+    grid-template-columns: 1fr
+  }
 }
 
 .release-card {

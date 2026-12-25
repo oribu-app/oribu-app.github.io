@@ -4,7 +4,7 @@ import LocalizedDate from './LocalizedDate.vue'
 </script>
 
 <template>
-  <aside class="latest-stable-release" aria-label="Latest stable release">
+  <aside v-if="stableRelease" class="latest-stable-release" aria-label="Latest stable release">
     <div class="latest-release-summary">
       <span class="release-kicker">Latest stable release</span>
       <strong>{{ stableRelease.name }}</strong>

@@ -7,12 +7,14 @@ export interface LatestStableRelease {
   tagName: string
 }
 
-declare const data: LatestStableRelease
+declare const data: LatestStableRelease | null
 export { data }
 
 export default defineLoader({
-  async load(): Promise<LatestStableRelease> {
+  async load(): Promise<LatestStableRelease | null> {
     const { stableLatest } = await getReleaseData()
+    if (!stableLatest)
+      return null
 
     return {
       name: stableLatest.name ?? `Oribu ${stableLatest.tag_name}`,

@@ -3,7 +3,7 @@ import { defineLoader } from 'vitepress'
 import { getReleaseData } from '../../config/releaseData'
 
 export interface AppRelease {
-  stable: Release
+  stable: Release | null
   nightly: Release
 }
 

@@ -8,11 +8,11 @@ const props = defineProps<{ type: keyof AppRelease }>()
 const { type } = toRefs(props)
 
 const dateInfo = computed(() => {
-  const date = DateTime.fromISO(release[type.value].published_at ?? '', { zone: 'utc' }).setLocale('en')
+  const date = DateTime.fromISO(release[type.value]?.published_at ?? '', { zone: 'utc' }).setLocale('en')
   return {
     relative: date.isValid ? date.toRelative() ?? '' : '',
     exact: date.isValid ? date.toLocaleString(DateTime.DATETIME_FULL) : '',
-    iso: release[type.value].published_at ?? undefined,
+    iso: release[type.value]?.published_at ?? undefined,
   }
 })
 

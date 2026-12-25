@@ -19,7 +19,8 @@ export type Release = GetResponseDataTypeFromEndpointMethod<typeof octokit.repos
 
 export interface ReleaseData {
   stable: Release[]
-  stableLatest: Release
+  /** Null until the first stable release is out. */
+  stableLatest: Release | null
   nightlyLatest: Release
 }
 
@@ -73,7 +74,7 @@ async function fetchReleaseData(): Promise<ReleaseData> {
       repo: APP_REPO,
       per_page: 100,
     }),
-    octokit.repos.getLatestRelease({ owner: APP_OWNER, repo: APP_REPO }),
+    fetchLatestStable(),
     // Nightly releases are always prerelease:true, and getLatestRelease excludes
     // prereleases, so the most recent nightly has to be pulled from the list instead.
     octokit.repos.listReleases({ owner: APP_OWNER, repo: NIGHTLY_REPO, per_page: 1 }),
@@ -81,15 +82,26 @@ async function fetchReleaseData(): Promise<ReleaseData> {
 
   return {
     stable,
-    stableLatest: stableLatest.data,
+    stableLatest,
     nightlyLatest: nightlyReleases.data[0],
+  }
+}
+
+async function fetchLatestStable(): Promise<Release | null> {
+  try {
+    return (await octokit.repos.getLatestRelease({ owner: APP_OWNER, repo: APP_REPO })).data
+  }
+  catch (error) {
+    if ((error as { status?: number }).status === 404)
+      return null
+    throw error
   }
 }
 
 async function readCache(): Promise<ReleaseData | undefined> {
   try {
     const cached = JSON.parse(await readFile(cacheFile, 'utf8')) as Partial<CachedReleaseData>
-    if (cached.version === 1 && Array.isArray(cached.stable) && cached.stableLatest && cached.nightlyLatest) {
+    if (cached.version === 1 && Array.isArray(cached.stable) && cached.stableLatest !== undefined && cached.nightlyLatest) {
       return {
         stable: cached.stable,
         stableLatest: cached.stableLatest,

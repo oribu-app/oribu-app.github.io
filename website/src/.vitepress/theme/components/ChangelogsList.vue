@@ -13,6 +13,9 @@ function renderMarkdown(string: string | null | undefined) {
 </script>
 
 <template>
+  <p v-if="!changelogs.length">
+    There is no stable release yet.
+  </p>
   <div
     v-for="(release, index) of changelogs"
     :key="release.tag_name"

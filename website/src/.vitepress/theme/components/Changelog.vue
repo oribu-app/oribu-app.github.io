@@ -11,24 +11,28 @@ const { type } = toRefs(props)
 
 const md = new MarkdownIt({ html: true })
 
-const changelog = computed(() => formatChangelog(md, release[type.value].body))
+const current = computed(() => release[type.value])
+const changelog = computed(() => formatChangelog(md, current.value?.body))
 </script>
 
 <template>
-  <div class="changelog">
+  <div v-if="current" class="changelog">
     <header>
       <h2>Changelog</h2>
     </header>
     <div v-html="changelog" />
     <Contributors
-      :body="release[type].body!"
-      :author="release[type].author.login"
+      :body="current.body!"
+      :author="current.author.login"
     />
   </div>
-  <div class="fullChangelog">
+  <p v-else>
+    There is no stable release yet.
+  </p>
+  <div v-if="current" class="fullChangelog">
     <p>
       View the release page
-      <a :href="`/changelogs/${release[type].tag_name}`">
+      <a :href="`/changelogs/${current.tag_name}`">
         here
       </a>
     </p>
